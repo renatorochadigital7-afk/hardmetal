@@ -30,10 +30,8 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        open
-          ? "border-b border-white/10 bg-steel-950"
-          : scrolled
-            ? "border-b border-white/10 bg-steel-950/85 backdrop-blur-xl"
+        scrolled || open
+          ? "border-b border-white/10 bg-steel-950/85 backdrop-blur-xl"
           : "bg-gradient-to-b from-black/70 to-transparent"
       }`}
     >
@@ -99,7 +97,7 @@ export function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-white/10 bg-steel-950 lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-steel-950/95 lg:hidden"
             aria-label="Menu mobile"
           >
             <div className="container flex flex-col gap-1 py-4">
